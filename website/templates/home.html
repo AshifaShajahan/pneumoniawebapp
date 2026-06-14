@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Medical - Home{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Remove default spacing */
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Fullscreen banner section */
+    .banner_part_full {
+        width: 100%;
+        height: 100vh; /* Full screen height */
+        overflow: hidden;
+        position: relative;
+    }
+
+    .banner_part_full img {
+        width: 100%;
+        height: 100vh;
+        object-fit: cover; /* Makes image cover entire screen */
+        display: block;
+    }
+</style>
+
+<!-- Fullscreen Banner -->
+<section class="banner_part_full">
+    <img src="{% static 'img/banner_img.jpeg' %}" alt="Medical Banner">
+</section>
+
+{% endblock %}
+
+
+    

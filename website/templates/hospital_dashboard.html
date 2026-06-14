@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Dashboard | AI Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4318FF;
+            --primary-light: #F4F7FE;
+            --secondary: #A3AED0;
+            --navy: #2B3674;
+            --sidebar-width: 290px;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            background-color: var(--primary-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            width: var(--sidebar-width);
+            position: fixed;
+            background: white;
+            padding: 40px 25px;
+            border-right: 1px solid #E0E5F2;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 15px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link-custom i { font-size: 1.3rem; margin-right: 15px; }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .logout-link { color: #EE5D50 !important; margin-top: auto; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 40px;
+        }
+
+        /* Header / Topbar */
+        .top-header {
+            margin-bottom: 40px;
+        }
+
+        .breadcrumb-text { font-size: 0.85rem; color: var(--secondary); font-weight: 500; }
+        .breadcrumb-active { font-size: 0.85rem; color: var(--navy); font-weight: 500; }
+
+        /* Cards */
+        .card-custom {
+            background: white;
+            border-radius: 24px;
+            border: none;
+            padding: 30px;
+            box-shadow: 14px 17px 40px 4px rgba(112, 144, 176, 0.08);
+            height: 100%;
+        }
+
+        /* Profile Sidebar within Dashboard */
+        .profile-section {
+            text-align: left;
+            border-bottom: 1px solid #F4F7FE;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Stat Widgets */
+        .stat-widget {
+            background: #F8FAFF;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-widget:hover { transform: translateY(-5px); }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .bg-primary-soft { background: #E9E3FF; color: var(--primary); }
+        .bg-danger-soft { background: #FFEEF3; color: #EE5D50; }
+        .bg-success-soft { background: #E6FAF5; color: #05CD99; }
+
+        .verified-badge {
+            background: #E6FAF5;
+            color: #05CD99;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 85px; padding: 30px 15px; }
+            .sidebar span, .sidebar-brand span { display: none; }
+            .main-content { margin-left: 85px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar d-flex flex-column">
+    <div class="sidebar-brand">
+        <i class="bi bi-cpu-fill"></i>
+        <span>HospitAI</span>
+    </div>
+
+    <a href="#" class="nav-link-custom active"><i class="bi bi-grid-fill"></i> <span>Dashboard</span></a>
+    <a href="/hospital_profile/" class="nav-link-custom"><i class="bi bi-person-badge"></i> <span>Profile</span></a>
+    <!-- <a href="/upload_hospital_image/" class="nav-link-custom"><i class="bi bi-plus-circle"></i> <span>Upload Image</span></a> -->
+    <a href="{% url 'view_hospital_images' %}" class="nav-link-custom"><i class="bi bi-images"></i> <span>Gallery</span></a>
+    <a href="{% url 'hospital_doctors' %}" class="nav-link-custom">
+    <i class="bi bi-person-lines-fill"></i>
+    <span>Doctors</span>
+</a>
+    <a href="{% url 'hospital_logout' %}" class="nav-link-custom logout-link mt-auto">
+        <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+    </a>
+</div>
+
+<div class="main-content">
+    
+    <div class="top-header d-flex justify-content-between align-items-end">
+        <div>
+            <div class="mb-1">
+                <span class="breadcrumb-text">Pages / </span>
+                <span class="breadcrumb-active">Main Dashboard</span>
+            </div>
+            <h2 class="fw-bold mb-0">Analytics Overview</h2>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> VERIFIED FACILITY</span>
+            <img src="https://ui-avatars.com/api/?name={{ hospital.hospital_name }}&background=4318FF&color=fff" class="rounded-circle" width="45" alt="user">
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-xl-4">
+            <div class="card-custom">
+                <div class="profile-section">
+                    <h5 class="fw-bold mb-1">{{ hospital.hospital_name }}</h5>
+                    <p class="text-muted small mb-0">System ID: #{{ hospital.id|default:"1024" }}</p>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Network Email</span>
+                    <span class="info-value">{{ hospital.email }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Contact Line</span>
+                    <span class="info-value">{{ hospital.phone }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Clinical Address</span>
+                    <span class="info-value">{{ hospital.address }}</span>
+                </div>
+
+                <a href="/hospital_profile/" class="btn btn-primary w-100 rounded-pill py-2 fw-bold" style="background: var(--primary); border: none;">
+                    Edit Profile Details
+                </a>
+            </div>
+        </div>
+
+        <div class="col-xl-8">
+            <div class="card-custom">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0">AI Diagnostic Statistics</h5>
+                    <i class="bi bi-info-circle text-muted" title="Real-time data from AI model"></i>
+                </div>
+                
+                <div class="row g-4">
+    <div class="col-md-4">
+        <div class="stat-widget">
+            <div class="icon-box bg-success-soft">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+                <p class="text-muted small fw-bold mb-0">NORMAL RESULTS</p>
+                <h2 class="fw-bold mb-0 text-success">{{ total_normal }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-widget">
+            <div class="icon-box bg-warning-soft">
+                <i class="bi bi-bug-fill"></i>
+            </div>
+            <div>
+                <p class="text-muted small fw-bold mb-0">BACTERIAL CASES</p>
+                <h2 class="fw-bold mb-0 text-warning">{{ total_bacterial }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-widget">
+            <div class="icon-box bg-danger-soft">
+                <i class="bi bi-virus"></i>
+            </div>
+            <div>
+                <p class="text-muted small fw-bold mb-0">VIRAL CASES</p>
+                <h2 class="fw-bold mb-0 text-danger">{{ total_viral }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mt-2">
+        <div class="p-4 border rounded-4">
+            <h6 class="fw-bold mb-3 small text-uppercase" style="letter-spacing: 1px;">Global Prediction Ratio</h6>
+            <div class="progress" style="height: 12px; border-radius: 50px;">
+                <div class="progress-bar" style="width: {{ normal_percent }}%; background: #05CD99;" role="progressbar"></div>
+                <div class="progress-bar" style="width: {{ bacterial_percent }}%; background: #FFC107;" role="progressbar"></div>
+                <div class="progress-bar" style="width: {{ viral_percent }}%; background: #EE5D50;" role="progressbar"></div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-3">
+                <span class="small fw-bold text-success"><i class="bi bi-dot"></i> Normal ({{ normal_percent }}%)</span>
+                <span class="small fw-bold text-warning"><i class="bi bi-dot"></i> Bacterial ({{ bacterial_percent }}%)</span>
+                <span class="small fw-bold text-danger"><i class="bi bi-dot"></i> Viral ({{ viral_percent }}%)</span>
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

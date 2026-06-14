@@ -1,0 +1,65 @@
+{% extends 'dashboard_base.html' %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">
+🫁 Prediction History
+</h2>
+
+<div class="bg-white rounded-2xl shadow overflow-hidden">
+
+<table class="w-full text-left">
+
+<thead class="bg-slate-50">
+<tr>
+    <th class="p-4">Patient Name</th>
+<th class="p-4">X-Ray</th>
+<th class="p-4">Prediction</th>
+<th class="p-4">Confidence</th>
+<th class="p-4">Date</th>
+</tr>
+</thead>
+
+<tbody class="divide-y">
+
+{% for scan in scans %}
+
+<tr>
+    <td class="p-4">{{ scan.patient }}</td>
+<td class="p-4">
+<img src="{{ scan.image.url }}" class="h-20 rounded">
+</td>
+
+<td class="p-4">
+{% if scan.prediction == "Normal" %}
+<span class="text-green-600 font-semibold">{{ scan.prediction }}</span>
+{% elif scan.prediction == "Bacterial" %}
+<span class="text-red-600 font-semibold">{{ scan.prediction }}</span>
+{% elif scan.prediction == "Viral" %}
+<span class="text-yellow-600 font-semibold">{{ scan.prediction }}</span>
+{% endif %}
+</td>
+
+<td class="p-4">
+{{ scan.confidence|floatformat:2 }}%
+</td>
+
+<td class="p-4">
+{{ scan.uploaded_at }}
+</td>
+</tr>
+
+{% empty %}
+<tr>
+<td colspan="4" class="p-6 text-center">
+No Data Available
+</td>
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+{% endblock %}

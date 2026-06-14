@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f2d3d, #2c3e50);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .login-card h3 {
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-control {
+            height: 45px;
+            border-radius: 8px;
+        }
+
+        .btn-login {
+            height: 45px;
+            border-radius: 8px;
+            background: #1f2d3d;
+            color: white;
+            font-weight: 500;
+        }
+
+        .btn-login:hover {
+            background: #2c3e50;
+        }
+
+        .alert {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+ <p><a href="/">Back to Home </a></p>
+    <h3>Admin Panel Login</h3>
+
+    {% for message in messages %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <input type="text" name="username"
+                   class="form-control"
+                   placeholder="Username" required>
+        </div>
+
+        <div class="mb-3">
+            <input type="password" name="password"
+                   class="form-control"
+                   placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="btn btn-login w-100">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

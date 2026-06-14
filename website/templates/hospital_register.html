@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            color: white;
+        }
+
+        .card-box h2 {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #ddd;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .btn-primary {
+            background: #00c6ff;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #0072ff;
+        }
+
+        a {
+            color: #00c6ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="card-box">
+    <h2>Hospital Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <input type="text" name="hospital_name" class="form-control"
+                placeholder="Hospital Name"
+                value="{{ old.hospital_name }}">
+            <small class="text-danger">{{ errors.hospital_name }}</small>
+        </div>
+
+        <div class="mb-3">
+            <input type="email" name="email" class="form-control"
+                placeholder="Email Address"
+                value="{{ old.email }}">
+            <small class="text-danger">{{ errors.email }}</small>
+        </div>
+
+        <div class="mb-3">
+            <input type="password" name="password" class="form-control"
+                placeholder="Password">
+            <small class="text-danger">{{ errors.password }}</small>
+        </div>
+
+        <div class="mb-3">
+            <input type="text" name="phone" class="form-control"
+                placeholder="Phone Number"
+                value="{{ old.phone }}">
+            <small class="text-danger">{{ errors.phone }}</small>
+        </div>
+
+        <div class="mb-3">
+            <textarea name="address" class="form-control"
+                    placeholder="Address">{{ old.address }}</textarea>
+            <small class="text-danger">{{ errors.address }}</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+
+    <p class="text-center mt-3">
+        Already registered? <a href="{% url 'hospital_login' %}">Login here</a>
+    </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-10">
+    <h2 class="text-3xl font-bold text-slate-800">Manage Doctors</h2>
+
+    <!-- <a href="{% url 'admin_dashboard' %}" 
+       class="bg-slate-900 text-white px-5 py-2 rounded-lg font-semibold hover:bg-slate-800 transition">
+        Back to Dashboard
+    </a> -->
+</div>
+
+
+<div class="glass p-8 rounded-3xl">
+
+    <!-- Alert Message -->
+    <div id="filterAlert" class="bg-red-100 text-red-700 px-4 py-2 rounded-lg mb-4 hidden"></div>
+
+    <!-- Filter Section -->
+<form method="GET" id="filterForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+
+    <input type="text" 
+        name="name" 
+        class="border p-2 rounded-lg"
+        placeholder="Search by Doctor Name"
+        value="{{ request.GET.name }}">
+
+    <input type="text" 
+        name="medical_number" 
+        class="border p-2 rounded-lg"
+        placeholder="Search by Medical ID"
+        value="{{ request.GET.medical_number }}">
+
+    <input type="date" 
+        name="created_date" 
+        class="border p-2 rounded-lg"
+        value="{{ request.GET.created_date }}">
+
+    <div class="flex gap-2">
+        <button type="submit" class="bg-slate-900 text-white w-full rounded-lg py-2">
+            Filter
+        </button>
+        <a href="{% url 'admin_doctors' %}" class="bg-gray-400 text-white w-full rounded-lg py-2 text-center">
+            Reset
+        </a>
+    </div>
+
+</form>
+
+    <div class="overflow-x-auto">
+
+        <table class="min-w-full border rounded-xl overflow-hidden">
+
+            <thead class="bg-slate-900 text-white">
+                <tr>
+                    <th class="p-3">#</th>
+                    <th class="p-3">Full Name</th>
+                    <th class="p-3">Email</th>
+                    <th class="p-3">Hospital</th>
+                    <th class="p-3">Specialization</th>
+                    <th class="p-3">Medical ID</th>
+                    <th class="p-3">Registered On</th>
+                    <th class="p-3">Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="bg-white">
+                {% for doctor in doctors %}
+                <tr class="border-t">
+                    <td class="p-3">{{ forloop.counter }}</td>
+                    <td class="p-3">{{ doctor.full_name }}</td>
+                    <td class="p-3">{{ doctor.email }}</td>
+                    <td class="p-3">{{ doctor.hospital.hospital_name }}</td>
+                    <td class="p-3">{{ doctor.role }}</td>
+                    <td class="p-3">{{ doctor.medical_number }}</td>
+                    <td class="p-3">{{ doctor.created_at|date:"d M Y" }}</td>
+                    <td class="p-3">
+                        <a href="{% url 'delete_doctor' doctor.id %}"
+                           class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600"
+                           onclick="return confirm('Are you sure you want to delete this doctor?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center p-4">
+                        No doctors found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("filterForm").addEventListener("submit", function(e) {
+
+    let name = document.querySelector("input[name='name']").value.trim();
+    let med = document.querySelector("input[name='medical_number']").value.trim();
+    let date = document.querySelector("input[name='created_date']").value;
+    let alertBox = document.getElementById("filterAlert");
+
+    alertBox.classList.add("hidden");
+    alertBox.innerHTML = "";
+
+    if (name === "" && med === "" && date === "") {
+        e.preventDefault();
+        alertBox.innerHTML = "Please enter at least one filter option.";
+        alertBox.classList.remove("hidden");
+    }
+});
+</script>
+{% endblock %}

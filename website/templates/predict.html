@@ -1,0 +1,169 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+    .hero-section {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .hero-icon {
+        font-size: 50px;
+        color: #2563eb;
+        margin-bottom: 20px;
+    }
+    .hero-title {
+        font-weight: 700;
+        font-size: 34px;
+    }
+    .hero-sub {
+        color: #6b7280;
+        margin-top: 10px;
+    }
+    .card-custom {
+        border-radius: 20px;
+        border: none;
+        padding: 35px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        background: #ffffff;
+    }
+    .upload-box {
+        border: 2px dashed #cbd5e1;
+        border-radius: 18px;
+        padding: 45px;
+        text-align: center;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .upload-box:hover {
+        border-color: #2563eb;
+        background: #f8fbff;
+    }
+    .predict-btn {
+        background: #2563eb;
+        border-radius: 12px;
+        padding: 12px 30px;
+        font-weight: 500;
+    }
+    .predict-btn:hover {
+        background: #1e40af;
+    }
+    .xray-img {
+        max-height: 300px;
+        border-radius: 12px;
+        width: 100%;
+        object-fit: contain;
+    }
+</style>
+
+<div class="max-w-6xl mx-auto">
+    <div class="hero-section">
+        <div class="hero-icon">
+            <i class="fas fa-stethoscope"></i>
+        </div>
+        <div class="hero-title">AI-Powered Pneumonia Detection</div>
+        <div class="hero-sub">Upload a chest X-ray image to get instant AI-based predictions.</div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+        <!-- Upload -->
+        <div class="card-custom">
+            <h5 class="mb-4">
+                <i class="fas fa-upload text-primary"></i> Upload X-Ray Image
+            </h5>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Patient Name / ID</label>
+                    <input type="text" name="patient" class="form-control" placeholder="Enter Patient Name or ID" required>
+                </div>
+
+                <div class="upload-box" onclick="document.getElementById('imageInput').click();">
+                    <i class="fas fa-cloud-upload-alt fa-2x text-secondary mb-3"></i>
+                    <p class="mb-1 fw-medium">Click to upload Chest X-Ray</p>
+                    <small class="text-muted">PNG, JPG (Max 10MB)</small>
+                </div>
+
+                <input type="file" name="image" id="imageInput" accept="image/*" style="display:none" required>
+
+                <!-- Preview -->
+                <div class="text-center mt-4" id="previewContainer" style="display:none;">
+                    <h6 class="text-muted">Selected Image Preview</h6>
+                    <img id="previewImage" class="xray-img mt-2 border">
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn predict-btn text-white">🧠 Predict Pneumonia</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RESULT -->
+        <div class="card-custom">
+            <h5 class="mb-3">
+                <i class="fas fa-chart-line text-primary"></i> AI Analysis Results
+            </h5>
+
+            {% if prediction %}
+            <div class="text-center mt-4">
+                <h3 class="fw-bold text-primary">{{ prediction }}</h3>
+            </div>
+
+            <!-- Probabilities / Ratios -->
+            <div class="mt-3 p-3 border rounded bg-gray-50">
+                <h6 class="fw-semibold mb-2">Prediction Confidence</h6>
+                <div class="flex justify-between text-sm">
+                    <span class="text-emerald-500">Normal: {{ normal_prob|floatformat:2 }}%</span>
+                    <span class="text-red-500">Bacterial: {{ pneumonia_prob|floatformat:2 }}%</span>
+                    <span class="text-yellow-500">Viral: {{ viral_prob|floatformat:2 }}%</span>
+                </div>
+            </div>
+
+            <!-- Uploaded Xray -->
+            {% if uploaded_image %}
+                <div class="mb-4 text-center mt-4">
+                    <h6 class="text-muted">Uploaded X-Ray</h6>
+                    <img src="data:image/png;base64,{{ uploaded_image }}" class="xray-img mt-2 border">
+                </div>
+            {% endif %}
+
+            <!-- GradCAM -->
+            {% if heatmap_image %}
+            <div class="mb-4 text-center mt-4">
+                
+                {% if prediction == "Normal" %}
+                    <h6 class="text-muted">No Abnormal Regions Detected</h6>
+                {% else %}
+                    <h6 class="text-muted">AI Highlighted Regions (Grad-CAM)</h6>
+                {% endif %}
+
+                <img src="data:image/png;base64,{{ heatmap_image }}" class="xray-img mt-2 border">
+
+            </div>
+            {% endif %}
+        {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const imageInput = document.getElementById("imageInput");
+        const previewContainer = document.getElementById("previewContainer");
+        const previewImage = document.getElementById("previewImage");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+                previewContainer.style.display = "block";
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+</script>
+{% endblock %}

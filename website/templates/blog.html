@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Medical - Blog{% endblock %}
+
+{% block content %}
+    <!-- breadcrumb start-->
+    <section class="breadcrumb_part breadcrumb_bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb_iner">
+                        <div class="breadcrumb_iner_item">
+                            <h2>Blog</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb start-->
+
+    <!--::blog_part start::-->
+    <section class="blog_part section_padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8">
+                    <div class="section_tittle text-center">
+                        <h2>Our Blog</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-lg-4">
+                    <div class="single-home-blog">
+                        <div class="card">
+                            <img src="{% static 'img/blog/blog_1.png' %}" class="card-img-top" alt="blog">
+                            <div class="card-body">
+                                <a href="{% url 'single_blog' %}">
+                                    <h5 class="card-title">First cattle which earth unto let health for
+                                        can get and see what you </h5>
+                                </a>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse </p>
+                                <ul>
+                                    <li> <span class="ti-user"></span>Jhon mike</li>
+                                    <li> <span class="ti-bookmark"></span>Clinic, doctors</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="single-home-blog">
+                        <div class="card">
+                            <img src="{% static 'img/blog/blog_2.png' %}" class="card-img-top" alt="blog">
+                            <div class="card-body">
+                                <a href="{% url 'single_blog' %}">
+                                    <h5 class="card-title">First cattle which earth unto let health for
+                                        can get and see what you </h5>
+                                </a>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse </p>
+                                <ul>
+                                    <li> <span class="ti-user"></span>Jhon mike</li>
+                                    <li> <span class="ti-bookmark"></span>Clinic, doctors</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="single-home-blog">
+                        <div class="card">
+                            <img src="{% static 'img/blog/blog_3.png' %}" class="card-img-top" alt="blog">
+                            <div class="card-body">
+                                <a href="{% url 'single_blog' %}">
+                                    <h5 class="card-title">First cattle which earth unto let health for
+                                        can get and see what you </h5>
+                                </a>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse </p>
+                                <ul>
+                                    <li> <span class="ti-user"></span>Jhon mike</li>
+                                    <li> <span class="ti-bookmark"></span>Clinic, doctors</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="single-home-blog">
+                        <div class="card">
+                            <img src="{% static 'img/blog/blog_4.png' %}" class="card-img-top" alt="blog">
+                            <div class="card-body">
+                                <a href="{% url 'single_blog' %}">
+                                    <h5 class="card-title">First cattle which earth unto let health for
+                                        can get and see what you </h5>
+                                </a>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse </p>
+                                <ul>
+                                    <li> <span class="ti-user"></span>Jhon mike</li>
+                                    <li> <span class="ti-bookmark"></span>Clinic, doctors</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--::blog_part end::-->
+{% endblock %}

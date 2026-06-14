@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Medical - Elements{% endblock %}
+
+{% block content %}
+    <!-- breadcrumb start-->
+    <section class="breadcrumb_part breadcrumb_bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb_iner">
+                        <div class="breadcrumb_iner_item">
+                            <h2>Elements</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb start-->
+
+    <!-- Start Sample Area -->
+    <section class="sample-text-area">
+        <div class="container">
+            <h3 class="text-heading">Text Sample</h3>
+            <p class="sample-text">
+                Every independent individual has equal rights and is regarded as equally significant. The concept of superior and inferior is entirely absent. However, it appears that the current system, which we are a part of, tends to evaluate individuals based on their financial status. This evaluation leads to the creation of artificial divisions among people. In this world, some are born with inherent advantages while others face continuous challenges from the very beginning. This situation is not fair. The world should be a place where everyone has equal opportunities to thrive and succeed.
+            </p>
+        </div>
+    </section>
+    <!-- End Sample Area -->
+
+    <!-- Start Button -->
+    <section class="button-area">
+        <div class="container">
+            <div class="button-section">
+                <h3 class="text-heading">Button</h3>
+                <div class="mb-3">
+                    <a href="#" class="btn btn-primary mr-10">Primary</a>
+                    <a href="#" class="btn btn-secondary mr-10">Secondary</a>
+                    <a href="#" class="btn btn-success">Success</a>
+                </div>
+                <div class="mb-3">
+                    <a href="#" class="btn btn-info mr-10">Info</a>
+                    <a href="#" class="btn btn-warning mr-10">Warning</a>
+                    <a href="#" class="btn btn-danger">Danger</a>
+                </div>
+                <div class="mb-3">
+                    <a href="#" class="btn btn-light mr-10">Light</a>
+                    <a href="#" class="btn btn-dark">Dark</a>
+                </div>
+                <div>
+                    <a href="#" class="btn btn-outline-primary mr-10">Outline Primary</a>
+                    <a href="#" class="btn btn-outline-secondary">Outline Secondary</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Button -->
+
+    <!-- Start Alignment -->
+    <section class="alignment-area">
+        <div class="container">
+            <h3 class="text-heading">Alignment</h3>
+            <div class="mb-3 text-left">
+                <p>Left aligned text.</p>
+            </div>
+            <div class="mb-3 text-center">
+                <p>Center aligned text.</p>
+            </div>
+            <div class="mb-3 text-right">
+                <p>Right aligned text.</p>
+            </div>
+        </div>
+    </section>
+    <!-- End Alignment -->
+
+    <!-- Start Images -->
+    <section class="images-area">
+        <div class="container">
+            <h3 class="text-heading">Images</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <img src="{% static 'img/elements/f1.jpg' %}" alt="" class="img-fluid">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <img src="{% static 'img/elements/f2.jpg' %}" alt="" class="img-fluid">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <img src="{% static 'img/elements/f3.jpg' %}" alt="" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Images -->
+
+    <!-- Start Form Elements -->
+    <section class="form-elements">
+        <div class="container">
+            <h3 class="text-heading">Form Elements</h3>
+            <form>
+                <div class="mb-3">
+                    <label for="exampleInputText">Text Input</label>
+                    <input type="text" class="form-control" id="exampleInputText" placeholder="Enter text">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail">Email Input</label>
+                    <input type="email" class="form-control" id="exampleInputEmail" placeholder="Enter email">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword">Password Input</label>
+                    <input type="password" class="form-control" id="exampleInputPassword" placeholder="Password">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleSelect">Select</label>
+                    <select class="form-control" id="exampleSelect">
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                        <option>Option 3</option>
+                        <option>Option 4</option>
+                        <option>Option 5</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleTextarea">Textarea</label>
+                    <textarea class="form-control" id="exampleTextarea" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Checkboxes</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
+                        <label class="form-check-label" for="defaultCheck1">
+                            Default checkbox
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="defaultCheck2" disabled>
+                        <label class="form-check-label" for="defaultCheck2">
+                            Disabled checkbox
+                        </label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label>Radios</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                        <label class="form-check-label" for="exampleRadios1">
+                            Default radio
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
+                        <label class="form-check-label" for="exampleRadios2">
+                            Second default radio
+                        </label>
+                    </div>
+                    <div class="form-check disabled">
+                        <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios3" value="option3" disabled>
+                        <label class="form-check-label" for="exampleRadios3">
+                            Disabled radio
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+    <!-- End Form Elements -->
+{% endblock %}

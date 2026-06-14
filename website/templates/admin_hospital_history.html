@@ -1,0 +1,85 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-10">
+    <h2 class="text-3xl font-bold text-slate-800">Prediction History</h2>
+
+    <!-- <a href="{% url 'admin_dashboard' %}" 
+       class="bg-slate-900 text-white px-5 py-2 rounded-lg font-semibold hover:bg-slate-800 transition">
+        Back to Dashboard
+    </a> -->
+</div>
+
+<div class="glass p-8 rounded-3xl">
+
+    <div class="overflow-x-auto">
+
+        <table class="min-w-full border rounded-xl overflow-hidden">
+
+            <thead class="bg-slate-900 text-white">
+                <tr>
+                    <th class="p-3">Hospital</th>
+                    <th class="p-3">X-Ray</th>
+                    <th class="p-3">Prediction</th>
+                    <th class="p-3">Confidence</th>
+                    <th class="p-3">Date</th>
+                </tr>
+            </thead>
+
+            <tbody class="bg-white">
+                {% for scan in scans %}
+                <tr class="border-t hover:bg-slate-50 transition">
+                    
+                    <!-- Hospital Name -->
+                    <td class="p-3 font-semibold text-slate-700">
+                        {{ scan.hospital.hospital_name }}
+                    </td>
+
+                    <!-- X-Ray Image -->
+                    <td class="p-3">
+                        <img src="{{ scan.image.url }}" 
+                            class="w-24 h-24 object-cover rounded-lg border">
+                    </td>
+
+                    <!-- Prediction -->
+                    <td class="p-3">
+                        {% if scan.prediction == "Pneumonia" %}
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-600">
+                                {{ scan.prediction }}
+                            </span>
+                        {% else %}
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-600">
+                                {{ scan.prediction }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Confidence -->
+                    <td class="p-3 font-semibold">
+                        {{ scan.confidence|floatformat:2 }}%
+                    </td>
+
+                    <!-- Date -->
+                    <td class="p-3 text-slate-500">
+                        {{ scan.uploaded_at|date:"d M Y, h:i A" }}
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center p-6 text-slate-400">
+                        No Hospital Predictions Available
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
